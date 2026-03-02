@@ -1,0 +1,30 @@
+digraph dependencies {
+  rankdir=TB;
+  graph [bgcolor="#111111"];
+  node [shape=box, style=filled, fillcolor="#2b2b2b", fontcolor="#e6e6e6"];
+  edge [color="#8a8a8a"];
+
+  "SlotSimulationApp.java" -> "engine/GameEngine.java";
+  "SlotSimulationApp.java" -> "sim/Simulator.java";
+  "engine/BetwaysWinEvaluator.java" -> "model/GameProfile.java";
+  "engine/GameEngine.java" -> "engine/BetwaysWinEvaluator.java";
+  "engine/GameEngine.java" -> "engine/ReelSampler.java";
+  "engine/GameEngine.java" -> "engine/SymbolConverter.java";
+  "engine/GameEngine.java" -> "model/GameProfile.java";
+  "engine/ReelSampler.java" -> "model/GameProfile.java";
+  "engine/SymbolConverter.java" -> "model/GameProfile.java";
+  "model/BonusGameData.java" -> "model/MainGameData.java";
+  "model/GameProfile.java" -> "model/BonusGameData.java";
+  "model/GameProfile.java" -> "model/MainGameData.java";
+  "sim/Simulator.java" -> "engine/GameEngine.java";
+
+  "SlotSimulationApp.java";
+  "engine/BetwaysWinEvaluator.java";
+  "engine/GameEngine.java";
+  "engine/ReelSampler.java";
+  "engine/SymbolConverter.java";
+  "model/BonusGameData.java";
+  "model/GameProfile.java";
+  "model/MainGameData.java";
+  "sim/Simulator.java";
+}

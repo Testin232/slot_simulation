@@ -1,0 +1,6 @@
+# Build outputs
+out/
+
+# Simulation run artifacts
+report/runs/
+
