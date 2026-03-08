@@ -1,0 +1,35 @@
+digraph mermaid_flowchart {
+  rankdir=TB;
+  node [shape=box];
+
+  "Start" -> "SpinMain";
+  "SpinMain" -> "CountConv";
+  "CountConv" -> "ApplyConv";
+  "ApplyConv" -> "Eval";
+  "Eval" -> "PayoutLookup";
+  "PayoutLookup" -> "Total";
+  "Total" -> "ToMinor";
+  "ToMinor" -> "Result";
+  "SpinMain" -> "CountBonus";
+  "CountBonus" -> "BonusTrigger" [label=">= threshold"];
+  "BonusTrigger" -> "PlayBonus" [label="Yes"];
+  "PlayBonus" -> "BonusLoop";
+  "BonusLoop" -> "BonusResult";
+  "BonusTrigger" -> "NoBonus" [label="No"];
+
+  "Start" [label="GameEngine.playMainGameSpin", shape=box];
+  "SpinMain" [label="spinGrid / ReelSampler", shape=box];
+  "CountConv" [label="SymbolConverter.countConverterLandings", shape=box];
+  "ApplyConv" [label="SymbolConverter.applyConverter", shape=box];
+  "Eval" [label="BetwaysWinEvaluator.evaluateBetwaysWins", shape=box];
+  "PayoutLookup" [label="GameProfile.getPayoutForRunLength\n(MainGameData.NORMAL_PAY)", shape=box];
+  "Total" [label="Accumulate total major units", shape=box];
+  "ToMinor" [label="toMinorUnits (round -> minor units)", shape=box];
+  "Result" [label="Return MainGameSpinResult", shape=box];
+  "CountBonus" [label="countBonusSymbolsUpTo", shape=box];
+  "BonusTrigger" [label="mainGameBonusRoundTriggered?", shape=diamond];
+  "PlayBonus" [label="GameEngine.playBonusGameRound", shape=box];
+  "BonusLoop" [label="loop: for free spins -> spinGrid(isBonus=true) -> apply converter -> evaluate wins -> accumulate", shape=box];
+  "BonusResult" [label="Return BonusGameRoundResult", shape=box];
+  "NoBonus" [label="No bonus -> return MainGameSpinResult", shape=box];
+}

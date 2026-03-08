@@ -5,76 +5,56 @@
 [assignment_rewritten.md](assignment_rewritten.md)
 
 
-
 ## 2. Java code
-You find the code in: `D:\nlc5\src`
-
-Visualization of code file dependencies:
-<img src="../../code_visualization/visualization.svg" alt="Code visualization" style="max-width:100%;">
-
-### How to run it:
-**Running it with Powershell:**
-```bash
+You find the code in: `src/` (repository root) and run it with:
+```powershell
 .\scripts\run-sim.ps1 -Spins 10000000 -Seed 12345 -PassThru
 ```
 
-**Requirements to run:**
-- No external dependencies. 
+**Requirements:**
 - Any recent JDK (11 or later) will do
+- You need to be able to run PowerShell scripts
 
-### 2.1 What the code does
-The project simulates a 5-reel slot with:
-- a paid **main game**,
-- a triggered **bonus game** (10 free spins),
-- special-symbol mechanics for **bonus triggering**, **wild substitution**, and **reel-5 converter effects**,
-- and full statistical output (RTP, hit rates, variance, win buckets, trigger rates, converter visibility).
+## 3. What the code does
+The project simulates a 5-reel slot with a paid main game, a triggered bonus game (10 free spins), and special-symbol mechanics (bonus triggers, wild substitution, reel-5 converter). It produces full statistical output (RTP, hit rates, variance, win buckets, trigger rates, converter counts).
 
-At runtime:
-- `SlotSimulationApp` parses inputs (`paidSpinCount`, `seed`) and starts `Simulator`.
-- `Simulator` runs the experiment loop and prints report metrics.
-- `GameEngine` executes game rules per paid spin and per bonus round.
+- At runtime `SlotSimulationApp` starts `Simulator`, which orchestrates runs and aggregates results given a seed and a number of spins.
 
-### 2.2 How the implementation works
-**Data / configuration layer**
-- `model/MainGameData` and `model/BonusGameData` define symbol weights, special-symbol probabilities, and paytables.
-- `model/GameProfile` exposes accessor methods for probabilities and payouts and normalizes per-reel base weights against special-symbol probabilities.
+- `GameEngine` executes per-spin logic and returns immutable spin results. 
+  - `engine/ReelSampler` builds per-reel distributions and samples capped bonus masks into grids
 
-**Sampling layer**
-- `engine/ReelSampler` builds reel distributions and generates symbol grids with layout `3-4-5-4-3`.
-- Main-game bonus symbols are sampled per cell (Bernoulli), then capped to the configured trigger limit before final symbol assignment.
+  - `engine/SymbolConverter` counts converter landings on the original grid and, when triggered, applies conversions on a copied grid
 
-**Mechanics & payout layer**
-- `engine/SymbolConverter` checks reel 5 for a 2-high converter trigger.
-- On trigger, it converts the triggering cells plus all positions of one randomly chosen present normal symbol into the highest-paying normal symbol.
-- `engine/BetwaysWinEvaluator` computes left-to-right Betways wins (3+ reels), counting wilds as substitutes.
+  - `engine/BetwaysWinEvaluator` detects left-to-right runs (3+ reels) with wild substitutions and looks up paytable values.
 
-**Simulation & metrics layer**
-- `sim/Simulator` runs `N` paid spins, triggers bonus rounds when eligible, and aggregates:
-  - main RTP + bonus RTP + overall RTP,
-  - hit frequencies, medians, variances,
-  - win-distribution buckets,
-  - converter seen/triggered/partial counters.
-- Variance and averages are tracked online with a Welford accumulator for numerical stability.
-
-### 2.3 End-to-end round flow
-1. Precompute bonus mask for one paid spin (`ReelSampler`).
-2. Spin main grid (`GameEngine`), count converter landings, apply converter effect on a copied grid.
-3. Evaluate main-game payout (`BetwaysWinEvaluator`).
-4. If bonus symbols reach trigger threshold, run 10 free spins (`playBonusGameRound`).
-5. Aggregate all counters and update overall round statistics.
-6. After all paid spins, print final report tables.
+- `model/*` provides probabilities, weights and paytables
 
 
-## 3. Simulation Outputs (overall game, main game, bonus game)
-Each time you run a simulation, an output file is automatically created with the result.
-`D:\nlc5\report\runs`
+<img src="../code_visualization/visualization.svg" alt="Code visualization" style="max-width:100%;">
+
+### Per-spin round flow:
+1. Build per-reel distributions.
+2. Precompute the bonus mask (uses the per-reel distributions).
+3. Sample the main-grid symbols (produce the original grid).
+4. Count converter landings on the original grid (used for stats and trigger detection). If a converter trigger is present, make a copy of the grid and apply the converter; otherwise keep the original grid for payout.
+5. Evaluate Betways payouts on the grid used for payout (converted or original), counting wild substitutions during run detection, lookup paytable runs, and convert major→minor units (`MINOR_UNITS_PER_MAJOR = 1000`).
+6. Check bonus trigger on the original grid; if triggered, run the bonus sequence (10 free spins). Each bonus spin follows steps 3–6 and contributes to aggregated metrics.
+7. Aggregate per-round metrics (RTP, hit rates, converter counts) and append to run logs.
+
+
+<img src="../code_visualization/payout_system.svg" alt="Payout system flow" style="max-width:100%;">
+
+
+## 4. Simulation Outputs 
+Each time you run a simulation, an output file is automatically created with the result under the repository `report/` folder.
+`report/runs`
 
 To easily compare the targets identified within the assignment, each run appends to a CSV file:
-`D:\nlc5\report\simulation_run_log.csv`
+`report/simulation_run_log.csv`
 
 
 
-## Output
+### Output
 
 ```
 =========================================
@@ -143,7 +123,7 @@ To easily compare the targets identified within the assignment, each run appends
 ```
 
 
-## Game Experience:
+### Current Game Experience:
 
 **Classification**
 - **Balanced**, on the **upper-vol edge** (leaning high-vol).

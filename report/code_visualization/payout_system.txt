@@ -1,0 +1,24 @@
+```mermaid
+flowchart TD
+  Start[GameEngine.playMainGameSpin]
+  Start --> SpinMain[spinGrid / ReelSampler]
+  SpinMain --> CountConv[SymbolConverter.countConverterLandings]
+  CountConv --> ApplyConv[SymbolConverter.applyConverter]
+  ApplyConv --> Eval[BetwaysWinEvaluator.evaluateBetwaysWins]
+  Eval --> PayoutLookup[GameProfile.getPayoutForRunLength\n(MainGameData.NORMAL_PAY)]
+  PayoutLookup --> Total[Accumulate total major units]
+  Total --> ToMinor[toMinorUnits (round -> minor units)]
+  ToMinor --> Result[Return MainGameSpinResult]
+
+  %% Bonus trigger branch
+  SpinMain --> CountBonus[countBonusSymbolsUpTo]
+  CountBonus -->|>= threshold| BonusTrigger{mainGameBonusRoundTriggered?}
+  BonusTrigger -->|Yes| PlayBonus[GameEngine.playBonusGameRound]
+  PlayBonus --> BonusLoop[loop: for free spins -> spinGrid(isBonus=true) -> apply converter -> evaluate wins -> accumulate]
+  BonusLoop --> BonusResult[Return BonusGameRoundResult]
+  BonusTrigger -->|No| NoBonus[No bonus -> return MainGameSpinResult]
+
+  %% Notes
+  classDef comp fill:#f9f,stroke:#333,stroke-width:1px;
+  class Start,SpinMain,CountConv,ApplyConv,Eval,PayoutLookup,Total,ToMinor,Result,CountBonus,PlayBonus,BonusLoop,BonusResult comp;
+```
