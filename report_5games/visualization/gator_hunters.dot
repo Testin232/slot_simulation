@@ -1,0 +1,35 @@
+digraph mermaid_flowchart {
+  rankdir=TB;
+  graph [bgcolor="#111111"];
+  node [style=filled, fillcolor="#2b2b2b", fontcolor="#e6e6e6"];
+  edge [color="#8a8a8a", fontcolor="#e6e6e6"];
+
+  "B" -> "C";
+  "C" -> "D" [label="Yes"];
+  "D" -> "E" [label="Yes"];
+  "D" -> "F" [label="No"];
+  "C" -> "B" [label="No"];
+  "F" -> "G";
+  "G" -> "H" [label="Ja"];
+  "H" -> "I";
+  "I" -> "J";
+  "J" -> "I" [label="Ja"];
+  "J" -> "K" [label="Nej"];
+  "G" -> "K" [label="Nej"];
+  "K" -> "L" [label="Yes"];
+  "K" -> "M" [label="No"];
+
+  "A" [label="Pre-spin: optional Booster/Feature buy\n(Bonus Booster, Revolver Roll, Super Fire, Massacre)", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "B" [label="Base spin: Scatter Wins (8+)\nwinners removed → drop/cascade", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "C" [label="No winning combinations?", shape=diamond, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "D" [label="Eater in play?", shape=diamond, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "E" [label="Eater triggers (only without win):\nremoves symbol(s) + becomes Wild\n→ new symbols fall in", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "F" [label="Revolver activates (without Eater & without wins):\nbullet may be chosen → added to total win multiplier", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "G" [label="3–6 Bonus symbols?", shape=diamond, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "H" [label="Start Free Spins tier\nSwamp(10)/Frenzy(12)/Gator(15)/Apex(18)\nUpgrades: 1/2/3/4", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "I" [label="FS loop: total multiplier stored;\napplied only when Revolver picks a bullet;\n2–6 Bonus in FS → +3/+5/+7/+10/+15 spins", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "J" [label="Spins left?", shape=diamond, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "K" [label="Extra Spin offered?", shape=diamond, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "L" [label="Extra Spin: keep total multiplier\n+ remaining revolvers/bullets", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "M" [label="Round end → payout", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+}

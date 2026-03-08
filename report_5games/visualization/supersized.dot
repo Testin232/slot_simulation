@@ -1,0 +1,30 @@
+digraph mermaid_flowchart {
+  rankdir=TB;
+  graph [bgcolor="#111111"];
+  node [style=filled, fillcolor="#2b2b2b", fontcolor="#e6e6e6"];
+  edge [color="#8a8a8a", fontcolor="#e6e6e6"];
+
+  "B" -> "C";
+  "C" -> "D" [label="Yes"];
+  "C" -> "E" [label="No"];
+  "E" -> "F" [label="Yes"];
+  "E" -> "G" [label="No"];
+  "G" -> "H" [label="Yes"];
+  "H" -> "I";
+  "I" -> "J";
+  "J" -> "I" [label="Ja"];
+  "J" -> "K" [label="Nej"];
+  "G" -> "K" [label="Nej"];
+
+  "A" [label="Pre-spin: optional Booster/Feature buy\nBonus Booster; Germinator Spin/Deluxe/Ultra;\nGod Mode (2000x) 'chase Supersized'", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "B" [label="Base spin: Connected Ways (3+ from left)", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "C" [label="Clone/Press/Brown Nudge Delight?", shape=diamond, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "D" [label="Modifies board: Clone adds a reel (max 10);\nPress clears below and becomes Wild; Brown Nudge expands Wild", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "E" [label="BIG + WIN simultaneously?", shape=diamond, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "F" [label="Big Win payout: 1–6 BIG with WIN\n(6 BIG=Max Win)", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "G" [label="3/4/5 Fatty symbols?", shape=diamond, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "H" [label="Free Spins: Fat(5)/Fatter(7)/Fattest(9)\nClone persistence scales per level;\nextra Fatty >5 → +2 spins/each", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "I" [label="FS loop: Germinator may land → +1 spin\nand removes lowest pay-symbol for next spin", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "J" [label="Spins left?", shape=diamond, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "K" [label="Round end → payout", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+}

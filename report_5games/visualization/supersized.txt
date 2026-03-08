@@ -1,0 +1,15 @@
+```mermaid
+flowchart TD
+  A[Inför spinn: valfri Booster/Feature buy<br/>Bonus Booster; Germinator Spin/Deluxe/Ultra;<br/>God Mode (2000x) “chase Supersized”] --> B[Bas-spinn: Connected Ways (3+ från vänster)]
+  B --> C{Clone/Press/Brown Nudge Delight?}
+  C -->|Ja| D[Modifierar brädet: Clone lägger till reel (max 10);<br/>Press rensar under sig och blir Wild; Brown Nudge expanderar Wild] --> B
+  C -->|Nej| E{BIG + WIN samtidigt?}
+  E -->|Ja| F[Big Win-utbetalning: 1–6 BIG med WIN<br/>(6 BIG=Max Win)] --> G
+  E -->|Nej| G{3/4/5 Fatty-symboler?}
+  G -->|Ja| H[Free Spins: Fat(5)/Fatter(7)/Fattest(9)<br/>Clone-persistens skalar per nivå;<br/>extra Fatty >5 → +2 spins/st]
+  H --> I[FS-loop: Germinator kan landa → +1 spin<br/>och tar bort lägsta pay-symbol för nästa spin]
+  I --> J{Spins kvar?}
+  J -->|Ja| I
+  J -->|Nej| K[Runda slut → utbetalning]
+  G -->|Nej| K
+```

@@ -1,0 +1,20 @@
+```mermaid
+flowchart TD
+  A[Inför spinn: valfri Booster/Feature buy<br/>(Bonus Booster, Steamy/Steamier/Steamiest)] --> B[Bas-spinn: klustervinst (min 6) → remove → cascade]
+  B --> C{Vinst?}
+  C -->|Ja| B
+  C -->|Nej| D{Wilds kvar?}
+  D -->|Ja| E[Wild Burst: Wild förstör sig + ortogonalt<br/>+x2 på borttagna positioner] --> B
+  D -->|Nej| F{Steam/Floater/Drain?}
+  F -->|Steam| G[Steam: aktiverar direkt; uppgraderar symboltyp] --> B
+  F -->|Floater| H[Floater: endast vid ingen vinst & inga Wilds;<br/>rensar/uppgraderar multiplikatorer] --> B
+  F -->|Drain| I[Drain: endast vid ingen vinst, inga Wilds, ingen Floater;<br/>rensar & uppgraderar multiplikatorer] --> B
+  B --> J{3/4/5 Bonus-symboler i rundan?}
+  J -->|Ja| K[Gold Spins 6/8/10<br/>Position multipliers persistenta;<br/>Extra +1 Bonus → +1 spin]
+  K --> L{Spins kvar?}
+  L -->|Ja| K
+  L -->|Nej| M{Extra Spin erbjuds?}
+  J -->|Nej| M
+  M -->|Ja| N[Extra Spin: behåll multiplikatorer;<br/>Bonus kan ej landa] --> B
+  M -->|Nej| O[Runda slut → utbetalning]
+```

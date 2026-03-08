@@ -1,0 +1,19 @@
+```mermaid
+flowchart TD
+  A[Inför spinn: valfri Booster/Feature buy<br/>Booster 1–3, Evil Dwarf Forever, Guaranteed Dwarf, Golden Nugget] --> B[Bas-spinn: Collapsing Mine]
+  B --> C[Collapse-loop: ny collapse triggas av<br/>(vinst, xBomb, Wild Mining, xHole)<br/>vinster betalas & tas bort före nästa collapse]
+  C --> D{3–6 Bonus-symboler efter rundan?}
+  D -->|Ja| E[Lucky Wagon Spins<br/>start 3 spins; reset till 3 när Coin landar<br/>3/4/5 Bonus: 2/3/4 rader öppna; 6 Bonus: 4 rader + Persistent Dwarf]
+  D -->|Nej| F{Round win ≥5× & Gamble på?}
+  F -->|Ja| G[Gamble: Collect eller spela för nivå av Lucky Wagon]
+  G -->|Vinst| E
+  G -->|Collect/Förlust| H[Runda slut → utbetalning]
+  F -->|Nej| H
+  E --> I[Coin/enhancer-loop: enhancers aktiveras när Coin landar under dem]
+  I --> J{xHole-enhancer aktiveras?}
+  J -->|Ja| K[Frozen Wagon Spins x3<br/>Topprad endast Coins; Coins samlar värden]
+  K --> L[Åter till Lucky Wagon<br/>spins left reset till 3] --> I
+  J -->|Nej| M{Spins left = 0?}
+  M -->|Nej| I
+  M -->|Ja| N[Feature slut → utbetalning]
+```

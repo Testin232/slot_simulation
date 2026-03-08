@@ -1,0 +1,31 @@
+flowchart TD
+  A[Bas-spinn startar] --> B[Utvärdera vinster & kör Collapsing Mine-sekvens<br/>(collapse kan triggas av vinst, xBomb, Wild Mining, xHole;<br/>fler rader blir aktiva per collapse)]
+  B --> C{3–6 Bonus-symboler efter avslutad spinnsekvens?}
+
+  C -->|Ja| D[Lucky Wagon Spins startar<br/>3/4/5 Bonus = 2/3/4 rader öppna<br/>6 Bonus = 4 rader + garanterad Persistent Dwarf<br/>Start: 3 spins left]
+  C -->|Nej| E{Round win ≥ 5× insats<br/>och Gamble är aktiverad?}
+
+  E -->|Nej| F[Ingen bonus: runda slut → utbetalning → nästa spinn]
+  E -->|Ja| G[Gamble erbjuds: Collect eller gamble för Lucky Wagon-nivå<br/>(vid vinst kan nästa nivå erbjudas)]
+
+  G -->|Collect| F
+  G -->|Vinst (nivå erhålls)| D
+  G -->|Förlust| F
+
+  D --> H[Bonus-spin: Coins kan landa]
+  H --> I{Landar minst ett Coin?}
+
+  I -->|Ja| J[Spins left reset till 3]
+  I -->|Nej| K[Spins left − 1]
+
+  J --> L[Aktivera enhancers ovanför Coins<br/>(inkl. xHole om coin ligger under xHole)]
+  K --> L
+
+  L --> M{xHole-aktivering sker?}
+  M -->|Ja| N[Frozen Wagon Spins x3<br/>Top row: endast Coin values<br/>Coins samlar extra värden]
+  N --> O[Åter till Lucky Wagon Spins<br/>Spins left reset till 3]
+  O --> H
+
+  M -->|Nej| P{Spins left = 0?}
+  P -->|Ja| Q[Feature slut → utbetalning]
+  P -->|Nej| H

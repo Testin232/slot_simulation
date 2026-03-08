@@ -1,0 +1,39 @@
+digraph mermaid_flowchart {
+  rankdir=TB;
+  graph [bgcolor="#111111"];
+  node [style=filled, fillcolor="#2b2b2b", fontcolor="#e6e6e6"];
+  edge [color="#8a8a8a", fontcolor="#e6e6e6"];
+
+  "B" -> "C";
+  "C" -> "B" [label="Yes"];
+  "C" -> "D" [label="No"];
+  "D" -> "E" [label="Yes"];
+  "D" -> "F" [label="No"];
+  "F" -> "G" [label="Steam"];
+  "F" -> "H" [label="Floater"];
+  "F" -> "I" [label="Drain"];
+  "B" -> "J";
+  "J" -> "K" [label="Ja"];
+  "K" -> "L";
+  "L" -> "K" [label="Ja"];
+  "L" -> "M" [label="Nej"];
+  "J" -> "M" [label="Nej"];
+  "M" -> "N" [label="Ja"];
+  "M" -> "O" [label="Nej"];
+
+  "A" [label="Pre-spin: optional Booster/Feature buy\n(Bonus Booster, Steamy/Steamier/Steamiest)", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "B" [label="Base spin: cluster win (min 6) → remove → cascade", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "C" [label="Win?", shape=diamond, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "D" [label="Wilds remaining?", shape=diamond, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "E" [label="Wild Burst: Wild destroys itself + orthogonally\n+x2 on removed positions", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "F" [label="Steam/Floater/Drain?", shape=diamond, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "G" [label="Steam: activates immediately; upgrades symbol type", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "H" [label="Floater: only when no win & no Wilds;\nclears/upgrades multipliers", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "I" [label="Drain: only when no win, no Wilds, no Floater;\nclears & upgrades multipliers", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "J" [label="3/4/5 Bonus symbols in the round?", shape=diamond, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "K" [label="Gold Spins 6/8/10\nPosition multipliers persistent;\nExtra +1 Bonus → +1 spin", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "L" [label="Spins left?", shape=diamond, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "M" [label="Extra Spin offered?", shape=diamond, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "N" [label="Extra Spin: keep multipliers;\nBonus cannot land", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "O" [label="Round end → payout", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+}

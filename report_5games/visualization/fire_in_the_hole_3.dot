@@ -1,0 +1,37 @@
+digraph mermaid_flowchart {
+  rankdir=TB;
+  graph [bgcolor="#111111"];
+  node [style=filled, fillcolor="#2b2b2b", fontcolor="#e6e6e6"];
+  edge [color="#8a8a8a", fontcolor="#e6e6e6"];
+
+  "B" -> "C";
+  "C" -> "D";
+  "D" -> "E" [label="Yes"];
+  "D" -> "F" [label="No"];
+  "F" -> "G" [label="Yes"];
+  "G" -> "E" [label="Win"];
+  "G" -> "H" [label="Collect/Loss"];
+  "F" -> "H" [label="No"];
+  "E" -> "I";
+  "I" -> "J";
+  "J" -> "K" [label="Ja"];
+  "K" -> "L";
+  "J" -> "M" [label="Nej"];
+  "M" -> "I" [label="Nej"];
+  "M" -> "N" [label="Ja"];
+
+  "A" [label="Pre-spin: optional Booster/Feature buy\nBooster 1–3, Evil Dwarf Forever, Guaranteed Dwarf, Golden Nugget", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "B" [label="Base spin: Collapsing Mine", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "C" [label="Collapse loop: new collapse triggered by\n(win, xBomb, Wild Mining, xHole)\nwins paid & removed before next collapse", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "D" [label="3–6 Bonus symbols after the round?", shape=diamond, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "E" [label="Lucky Wagon Spins\nstart 3 spins; resets to 3 when Coin lands\n3/4/5 Bonus: 2/3/4 rows open; 6 Bonus: 4 rows + Persistent Dwarf", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "F" [label="Round win ≥5× & Gamble?", shape=diamond, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "G" [label="Gamble: Collect or play for Lucky Wagon level", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "H" [label="Round end → payout", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "I" [label="Coin/enhancer loop: enhancers activate when Coin lands under them", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "J" [label="xHole enhancer activated?", shape=diamond, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "K" [label="Frozen Wagon Spins x3\nTop row only Coins; Coins collect values", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "L" [label="Return to Lucky Wagon\nspins left reset to 3", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "M" [label="Spins left = 0?", shape=diamond, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "N" [label="Feature end → payout", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+}

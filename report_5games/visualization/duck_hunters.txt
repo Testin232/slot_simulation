@@ -1,0 +1,15 @@
+```mermaid
+flowchart TD
+  A[Inför spinn: valfri Booster/Feature buy<br/>(xBet, Day 2/64/1024)] --> B[Bas-spinn: Scatter Wins (8+)<br/>vinnare tas bort → drop/cascade<br/>+x2 på vinstposition; dubbla om träffas igen]
+  B --> C[xWays/Infectious/Bomb kan aktivera<br/>och påverka multiplikatorer före nästa drop]
+  C --> B
+  B --> D{3/4/5 Bonus-symboler i rundan?}
+  D -->|Ja| E[Starta Free Spins-tier<br/>Duck Hunt(7) / Hawk Eye(8) / Big Game(10)<br/>Upgrades: 1/2/3 st]
+  E --> F[FS-loop: multiplikatorer persistenta<br/>Shot ger +1 spin (ev +2 via upgrade)]
+  F --> G{Spins kvar?}
+  G -->|Ja| F
+  G -->|Nej| H{Extra Spin erbjuds?<br/>(kostnad ≤ förra vinsten)}
+  D -->|Nej| H
+  H -->|Ja| I[Extra Spin: behåll multiplikatorer<br/>Bonus-symboler kan inte landa] --> B
+  H -->|Nej| J[Runda slut → utbetalning]
+```

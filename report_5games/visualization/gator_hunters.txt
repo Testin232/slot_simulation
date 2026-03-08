@@ -1,0 +1,18 @@
+```mermaid
+flowchart TD
+  A[Inför spinn: valfri Booster/Feature buy<br/>(Bonus Booster, Revolver Roll, Super Fire, Massacre)] --> B[Bas-spinn: Scatter Wins (8+)<br/>vinnare tas bort → drop/cascade]
+  B --> C{Inga vinnande kombinationer?}
+  C -->|Ja| D{Eater i spel?}
+  D -->|Ja| E[Eater triggar (endast utan vinst):<br/>tar bort symbol(er) + blir Wild<br/>→ nya symboler faller in] --> B
+  D -->|Nej| F[Revolver aktiverar (utan Eater & utan vinster):<br/>bullet kan väljas → läggs till “total win multiplier”] --> G
+  C -->|Nej| B
+  F --> G{3–6 Bonus-symboler?}
+  G -->|Ja| H[Starta Free Spins-tier<br/>Swamp(10)/Frenzy(12)/Gator(15)/Apex(18)<br/>Upgrades: 1/2/3/4]
+  H --> I[FS-loop: total multiplikator sparas;<br/>tillämpas bara när Revolver väljer bullet;<br/>2–6 Bonus i FS → +3/+5/+7/+10/+15 spins]
+  I --> J{Spins kvar?}
+  J -->|Ja| I
+  J -->|Nej| K{Extra Spin erbjuds?}
+  G -->|Nej| K
+  K -->|Ja| L[Extra Spin: behåll total multiplikator<br/>+ kvarvarande Revolvrar/bullets] --> B
+  K -->|Nej| M[Runda slut → utbetalning]
+```

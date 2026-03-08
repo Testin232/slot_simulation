@@ -1,0 +1,29 @@
+digraph mermaid_flowchart {
+  rankdir=TB;
+  graph [bgcolor="#111111"];
+  node [style=filled, fillcolor="#2b2b2b", fontcolor="#e6e6e6"];
+  edge [color="#8a8a8a", fontcolor="#e6e6e6"];
+
+  "B" -> "C";
+  "C" -> "B";
+  "B" -> "D";
+  "D" -> "E" [label="Yes"];
+  "E" -> "F";
+  "F" -> "G";
+  "G" -> "F" [label="Yes"];
+  "G" -> "H" [label="No"];
+  "D" -> "H" [label="No"];
+  "H" -> "I" [label="Yes"];
+  "H" -> "J" [label="No"];
+
+  "A" [label="Pre-spin: optional Booster/Feature buy\n(xBet, Day 2/64/1024)", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "B" [label="Base spin: Scatter Wins (8+)\nwinners removed → drop/cascade\n+x2 on winning position; doubles if hit again", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "C" [label="xWays/Infectious/Bomb can activate\nand affect multipliers before next drop", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "D" [label="3/4/5 Bonus symbols in the round?", shape=diamond, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "E" [label="Start Free Spins tier\nDuck Hunt(7) / Hawk Eye(8) / Big Game(10)\nUpgrades: 1/2/3 levels", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "F" [label="FS loop: multipliers persistent\nShot gives +1 spin (possibly +2 via upgrade)", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "G" [label="Spins left?", shape=diamond, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "H" [label="Extra Spin offered?\n(cost ≤ previous win)", shape=diamond, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "I" [label="Extra Spin: keep multipliers\nBonus symbols cannot land", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+  "J" [label="Round end → payout", shape=box, fontcolor="#e6e6e6", style=filled, fillcolor="#2b2b2b"];
+}
